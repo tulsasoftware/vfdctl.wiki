@@ -17,6 +17,8 @@ Within config.txt update the broker_url to the IP address of your MQTT Broker
 3. Assign a static IP address to the controller on the same subnet as your MQTT Broker
 ## Set up the Vfdctl controller device
 ### P1AM-100ETH
+[vfdctl_p1am100_system_overview.pdf](https://github.com/tulsasoftware/vfdctl/files/9692276/vfdctl_p1am100_system_overview.pdf)
+
 1. Load the image onto the P1AM-100ETH
 2. Power up the P1AM-100ETH controller via 24V
 3. Clone the git repo to a machine running Arduino IDE
