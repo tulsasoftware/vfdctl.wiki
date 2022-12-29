@@ -26,9 +26,9 @@ During controller setup / initialization (ran at first boot or on error recovery
 
 ## Setup LED Patterns
 On setup, a special pattern is used to denote that the controller is beginning its setup routine.
-`On - 3 sec`
+`On - 2 sec`
 `3 fast blinks`
-`On - 3 sec`
+`On - 2 sec`
 `3 fast blinks`
 `Off`
 
@@ -54,10 +54,16 @@ On setup, a special pattern is used to denote that the controller is beginning i
 * Please note that this failure is specific to initializing the hardware from configuration. No attempt has been made to read / write registers at this point, so improper configuration of Modbus telemetry / command registers should not cause this.
 
 (6x)****** - Failed to connect to MQTT broker via Ethernet
-* Ensure MAC address of controller is defined in configuration file found on SD card
+* If occurs at first boot, ensure MAC address of ethernet for controller is defined in config.txt
 * Ensure MQTT broker is online
 * Ensure MQTT broker configuration in configuration file matches the available broker
 * Due to hardware limitations on the P1AM, only a software reset of the ethernet will take place during error recovery. A full power cycle may be required in rare edge cases. If this occurs frequently, it may be indicative of intermittent hardware faults and the controller should be replaced.
+
+(7x)******* - Failed to publish MQTT telemetry
+Troubleshooting will be similar to failed MQTT broker connection, but guarantees that the connection settings were correct at least once
+* Ensure all MQTT and Modbus hardware is online
+* If this occurs once and then changes reverts to ErrorCode 6, assume that a connection was lost while attempting to publish
+* If the app was stable and now this occurs repeatedly, assume hardware on the network has changed to deviate from current configuration of telemetry registers. Update telemetry register configuration or revert the hardware on the network to its original settings
 
 # Development
 ## P1AM-100
