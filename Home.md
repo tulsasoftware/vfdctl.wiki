@@ -21,3 +21,10 @@ In addition to the controllers below, you will need tools and cables to communic
 |--|--|--|--|
 |Runtime telemetry|3.1.1|No|Read Only|
 |Settings Configuration|3.1.1|No|Write
+
+# Supported Features
+## Command Queueing
+- Maximum of 5 queued commands
+- FIFO processing
+- Rate limit to 1 msg/sec to prevent buildup in queue
+- Queue overflow will result in dropped commands
