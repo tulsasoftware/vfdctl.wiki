@@ -23,7 +23,16 @@ In addition to the controllers below, you will need tools and cables to communic
 |Settings Configuration|3.1.1|No|Write
 
 # Supported Features
-## Command Queueing
+## Telemetry
+### Configurable Telemetry Registers
+- Maximum of 50 monitored registers
+- All configuration occurs in 'config.txt'
+- Configurable source register
+- Configurable source server
+- Offset available for 'off by 1' corrections between brands (Configured source register + 40000 + offset)
+
+## Commands
+### Command Queueing
 - Maximum of 5 queued commands
 - FIFO processing
 - Rate limit to 1 msg/sec to prevent buildup in queue
