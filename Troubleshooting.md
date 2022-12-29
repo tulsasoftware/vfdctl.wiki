@@ -25,12 +25,16 @@ During controller setup / initialization (ran at first boot or on error recovery
 * Check configuration of the Modbus command server number
 
 ## Setup LED Patterns
-On setup, a special pattern is used to denote that the controller is beginning its setup routine.
-`On - 2 sec`
-`3 fast blinks`
-`On - 2 sec`
-`3 fast blinks`
-`Off`
+On setup, a special pattern is used to denote that the controller is beginning its setup routine. This pattern will vary, depending on whether there is an active error. When entering the setup from a "clean" boot, the pattern will appear:
+`2 Sec On`
+`2 Sec Off`
+`2 Sec On`
+`2 Sec Off`
+However, when re-entering the setup as part of an error recovery, the pattern will be inverted:
+`2 Sec Off`
+`2 Sec On`
+`2 Sec Off`
+`2 Sec On`
 
 ### Fast Blinks
 (5x)***** - Setup complete
