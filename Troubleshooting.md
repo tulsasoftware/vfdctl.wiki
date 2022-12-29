@@ -1,3 +1,8 @@
+# Resetting the Controller
+`WARNING: Do NOT change the switch from 'base' to 'pwr'. This does not toggle power and it has the side effect of putting 24VDC onto the 5VDC MKR485 board. The board can tolerate a surge, but leaving it in the wrong position for too long may cause damage to the MKR485 board.`
+- An application reset can be performed by single clicking the 'reset' button on the controller
+- An application / hardware reset can be performed by removing 24V power AND any micro USB power connected to the controller
+
 # LED Status Patterns
 The status LED gives insight into how the controller is behaving without being connected to it.
 
