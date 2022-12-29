@@ -3,6 +3,9 @@
 - An application reset can be performed by single clicking the 'reset' button on the controller
 - An application / hardware reset can be performed by removing 24V power AND any micro USB power connected to the controller
 
+# MQTT Client Connectivity
+In order to provide more resilient connectivity, the application is very optimistic about its connectivity to the broker. Error codes for disconnections may be latent from when they actually failed due to long timeouts. Therefore, the activity for 'publish' may flash multiple times before the disconnection is captured in the status LED.
+
 # LED Status Patterns
 The status LED gives insight into how the controller is behaving without being connected to it.
 
