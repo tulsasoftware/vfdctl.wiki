@@ -1,0 +1,60 @@
+# LED Status Patterns
+The status LED gives insight into how the controller is behaving without being connected to it.
+
+In a proper operating state, the status LED will be off while flashing in bursts upon activity. The number of bursts can help identify what activity is being performed.
+
+In an errored state, the status LED will be solid and periodically flash a number of times to indicate what error is present.
+
+During controller setup / initialization (ran at first boot or on error recovery) there are patterns specific to the setup process.
+
+## Good LED Patterns
+(2x)** - Published Telemetry
+
+(3x)*** - Received a command to write a Modbus register
+
+## Error LED Patterns
+
+(3x)*** - Failed Modbus register write
+* Ensure the Modbus server ID listed in the configuration is online
+* Check comm wiring between the Modbus client and server
+* Check configuration of the Modbus command server number
+
+## Setup LED Patterns
+On setup, a special pattern is used to denote that the controller is beginning its setup routine.
+`On - 3 sec`
+`3 fast blinks`
+`On - 3 sec`
+`3 fast blinks`
+`Off`
+
+### Fast Blinks
+(5x)***** - Setup complete
+
+### Slow Blinks
+(2x)** - P1 module failed to initialize
+* Check switch is set to 'base'
+* Ensure 24V is provided to controller
+
+(3x)*** - SD Card failed to initialize
+* SD card reader hardware is malfunctioning. May need to replace controller
+
+(4x)**** - Failed to load configuration file from SD card
+* Ensure SD card is present and fully seated
+* Configuration from SD card is loaded at setup. To perform setup again, power cycle the cpu
+* Ensure the configuration file is in proper json format and does not contain any formatting errors. Copy/paste the contents into a json formatter to determine if any typos exist in the formatting. Example site: [https://jsonlint.com](https://jsonlint.com)
+
+(5x)***** - Failed to initialized Modbus client
+* Check that the MKR485 Arduino board is properly plugged into the P1AM and fully seated
+* Ensure the Modbus baud configuration is correct on the SD card
+* Please note that this failure is specific to initializing the hardware from configuration. No attempt has been made to read / write registers at this point, so improper configuration of Modbus telemetry / command registers should not cause this.
+
+(6x)****** - Failed to connect to MQTT broker via Ethernet
+* Ensure MAC address of controller is defined in configuration file found on SD card
+* Ensure MQTT broker is online
+* Ensure MQTT broker configuration in configuration file matches the available broker
+* Due to hardware limitations on the P1AM, only a software reset of the ethernet will take place during error recovery. A full power cycle may be required in rare edge cases. If this occurs frequently, it may be indicative of intermittent hardware faults and the controller should be replaced.
+
+# Development
+## P1AM-100
+### Unable to connect to serial port
+If you are unable to detect the serial port, this can be caused by loading custom code that causes a hard fault. Double click the 'RESET' button and the controller will enter boot loader mode. The serial port should be available again, although some operating systems will change the serial port name. Search your code for errors causing the fault and re-download to the controller.
