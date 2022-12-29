@@ -1,9 +1,9 @@
 # Important Resources
 ### Platform updates
 Please make sure to bookmark the following pages, as they will provide you with important details on API outages, updates, and other news relevant to developers on the platform.
-Check out our releases to see find the latest or a history of all released binaries
-Visit the Tulsa Software Repositories to find related open-source codebases
-In case of any document conflicts, assume the Vfdctl readme is most accurate
+Check out our releases to find the latest or a history of all released binaries.
+Visit the Tulsa Software Repositories to find related open-source codebases.
+In case of any document conflicts, assume the Vfdctl readme is most accurate.
 ### MQTT reference material
 MQTT is extremely flexible and not as rigidly enforced as communications such as RPC or REST communications. This leaves lots of room for one-off implementations if systems are not intentionally designed. For our communications architecture, we have based our topic and payload structures off of the AWS best practices to ensure ultimate usability.
 - Even if not using AWS IoT cloud communications, their [MQTT communication patterns](https://docs.aws.amazon.com/whitepapers/latest/designing-mqtt-topics-aws-iot-core/mqtt-communication-patterns.html) are widely applicable
