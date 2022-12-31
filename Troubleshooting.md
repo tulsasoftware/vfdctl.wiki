@@ -16,9 +16,12 @@ In an errored state, the status LED will be solid and periodically flash a numbe
 During controller setup / initialization (ran at first boot or on error recovery) there are patterns specific to the setup process.
 
 ## Good LED Patterns
+
+(1x)* - Message received
+
 (2x)** - Published Telemetry
 
-(3x)*** - Received a command to write a Modbus register
+(3x)*** - Processed a command to write a Modbus register
 
 ## Error LED Patterns
 
