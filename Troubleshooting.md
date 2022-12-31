@@ -27,6 +27,25 @@ During controller setup / initialization (ran at first boot or on error recovery
 * Check comm wiring between the Modbus client and server
 * Check configuration of the Modbus command server number
 
+(4x)*** - Lost connection to MQTT broker
+* Ensure the Modbus server ID listed in the configuration is online
+* Check comm wiring between the Modbus client and server
+* Check configuration of the Modbus command server number
+
+(5x)***** - MQTT command bad syntax
+* Ensure the configuration command is in proper json format and does not contain any formatting errors. Copy/paste the contents into a json formatter to determine if any typos exist in the formatting. Example site: [https://jsonlint.com](https://jsonlint.com)
+* Ensure the topic of the command conforms to the proper command topic structure
+
+(6x)****** - MQTT command unsupported
+* Ensure the register name within the command topic matches a valid config.txt configuration parameter topic
+* Ensure the body of the command contains a key / value for "value" : (desiredValue)
+
+(7x)******* - MQTT command value out of range
+* Requested value is not within supported range defined in configuration
+
+(8x)******** - Invalid range configuration
+* A configuration register is configured for an unknown range definition
+
 ## Setup LED Patterns
 On setup, a special pattern is used to denote that the controller is beginning its setup routine. This pattern will vary, depending on whether there is an active error. When entering the setup from a "clean" boot, the pattern will appear:
 `2 Sec On`
