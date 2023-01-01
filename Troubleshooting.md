@@ -49,9 +49,10 @@ Error patterns will flash at an intentionally slow, readable speed of flash/sec
 * Ensure the body of the command contains a key / value for "value" : (desiredValue)
 
 (7x) - Failed to publish MQTT telemetry
-Troubleshooting will be similar to failed MQTT broker connection, but guarantees that the connection settings were correct at least once
-* Ensure all MQTT and Modbus hardware is online
-* If this occurs once and then reverts to ErrorCode 6, assume that a connection was lost while attempting to publish
+Troubleshooting will be similar to failed MQTT broker connection, but guarantees that the MQTT connection settings were correct at least once
+* Ensure all MQTT and Modbus devices are online
+* If this occurs immediately after startup, check Modbus serial port configuration settings match target hardware
+* If this occurs once and then reverts to ErrorCode 6, assume that a broker connection was lost while attempting to publish
 * If the app was stable and now this occurs repeatedly, assume hardware on the network has changed to deviate from current configuration of telemetry registers. Update telemetry register configuration or revert the hardware on the network to its original settings
 
 (8x) - Invalid range configuration
