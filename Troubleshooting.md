@@ -17,8 +17,6 @@ During controller setup / initialization (ran at first boot or on error recovery
 
 ## Good LED Patterns
 
-(1x)* - Message received
-
 (2x)** - Published Telemetry
 
 (3x)*** - Processed a command to write a Modbus register
@@ -49,49 +47,40 @@ During controller setup / initialization (ran at first boot or on error recovery
 (8x)******** - Invalid range configuration
 * A configuration register is configured for an unknown range definition
 
-## Setup LED Patterns
-On setup, a special pattern is used to denote that the controller is beginning its setup routine. This pattern will vary, depending on whether there is an active error. When entering the setup from a "clean" boot, the pattern will appear:
-`2 Sec On`
-`2 Sec Off`
-`2 Sec On`
-`2 Sec Off`
-However, when re-entering the setup as part of an error recovery, the pattern will be inverted:
-`2 Sec Off`
-`2 Sec On`
-`2 Sec Off`
-`2 Sec On`
-
 ### Fast Blinks
-(5x)***** - Setup complete
+
+(3x)*** - Received a message (not yet processed)
+
+(10x)********** - Beginning reset sequence
 
 ### Slow Blinks
-(2x)** - P1 module failed to initialize
+(2x)* * - P1 module failed to initialize
 * Check switch is set to 'base'
 * Ensure 24V is provided to controller
 
-(3x)*** - SD Card failed to initialize
+(3x)*o*o* - SD Card failed to initialize
 * SD card reader hardware is malfunctioning. May need to replace controller
 
-(4x)**** - Failed to load configuration file from SD card
+(4x)*o*o*o* - Failed to load configuration file from SD card
 * Ensure SD card is present and fully seated
 * Configuration from SD card is loaded at setup. To perform setup again, power cycle the cpu
 * Ensure the configuration file is in proper json format and does not contain any formatting errors. Copy/paste the contents into a json formatter to determine if any typos exist in the formatting. Example site: [https://jsonlint.com](https://jsonlint.com)
 
-(5x)***** - Failed to initialized Modbus client
+(5x)*o*o*o*o* - Failed to initialized Modbus client
 * Check that the MKR485 Arduino board is properly plugged into the P1AM and fully seated
 * Ensure the Modbus baud configuration is correct on the SD card
 * Please note that this failure is specific to initializing the hardware from configuration. No attempt has been made to read / write registers at this point, so improper configuration of Modbus telemetry / command registers should not cause this.
 
-(6x)****** - Failed to connect to MQTT broker via Ethernet
+(6x)*o*o*o*o*o* - Failed to connect to MQTT broker via Ethernet
 * If occurs at first boot, ensure MAC address of ethernet for controller is defined in config.txt
 * Ensure MQTT broker is online
 * Ensure MQTT broker configuration in configuration file matches the available broker
 * Due to hardware limitations on the P1AM, only a software reset of the ethernet will take place during error recovery. A full power cycle may be required in rare edge cases. If this occurs frequently, it may be indicative of intermittent hardware faults and the controller should be replaced.
 
-(7x)******* - Failed to publish MQTT telemetry
+(7x)*o*o*o*o*o*o* - Failed to publish MQTT telemetry
 Troubleshooting will be similar to failed MQTT broker connection, but guarantees that the connection settings were correct at least once
 * Ensure all MQTT and Modbus hardware is online
-* If this occurs once and then changes reverts to ErrorCode 6, assume that a connection was lost while attempting to publish
+* If this occurs once and then reverts to ErrorCode 6, assume that a connection was lost while attempting to publish
 * If the app was stable and now this occurs repeatedly, assume hardware on the network has changed to deviate from current configuration of telemetry registers. Update telemetry register configuration or revert the hardware on the network to its original settings
 
 # Development
