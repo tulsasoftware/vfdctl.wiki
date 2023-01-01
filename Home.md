@@ -23,8 +23,27 @@ In addition to the controllers below, you will need tools and cables to communic
 |Settings Configuration|3.1.1|No|Write
 
 # Supported Features
+
+## LED Status Indicator
+- Activity and error code indication.
+- Interpret patterns using the [troubleshooting wiki](https://github.com/tulsasoftware/vfdctl/wiki/Troubleshooting)
+
+## Auto Fault Recovery
+- Any fault will re-trigger controller initialization
+- Telemetry and command handling are interrupted during recovery
+- Incoming commands are possible to be queued until connected but not guaranteed
+
 ## Telemetry
+### Configurable Publish Frequency
+`modbus.telemetry_interval_sec`
+- defaults to 15 seconds
+
+### Configurable RS485 Serial Port Settings
+`modbus.serial_port.baud_rate`
+- Defaults to 9600/8/0/1
+
 ### Configurable Telemetry Registers
+`modbus.telemetry_registers`
 - Maximum of 50 monitored registers
 - All configuration occurs in 'config.txt'
 - Configurable source register
