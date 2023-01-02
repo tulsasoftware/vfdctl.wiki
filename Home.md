@@ -16,11 +16,12 @@ In addition to the controllers below, you will need tools and cables to communic
 |--|--|--|--|
 | Automation Direct | P1AM-100ETH w/ MKR485 | 3.1.1| RTU | 
 
-# APIs
-|API|MQTT Version Supported |Requires Cloud Connectivity? | R/W |
-|--|--|--|--|
-|Runtime telemetry|3.1.1|No|Read Only|
-|Settings Configuration|3.1.1|No|Write
+### APIs
+| API | Vfdctl Version | MQTT Version Supported | Requires Cloud Connectivity? | R/W |
+|--|--|--|--|--|
+|Runtime telemetry|v0.1.0beta|3.1.1|No|Read Only|
+|Settings Configuration|v0.1.0beta|3.1.1|No|Write|
+|Last Will & Testament|v0.3.0|3.1.1|No|Read Only|
 
 # Supported Features
 
